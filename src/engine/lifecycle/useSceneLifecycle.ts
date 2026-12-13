@@ -42,8 +42,8 @@ export function useSceneLifecycle(
 
         mm.add(
           {
-            isDesktop: '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
-            isCompact: '(max-width: 1023px) and (prefers-reduced-motion: no-preference)',
+            isDesktop: '(min-width: 1024px)',
+            isCompact: '(max-width: 1023px)',
           },
           (context) => {
             const isDesktop = Boolean(context.conditions?.isDesktop);

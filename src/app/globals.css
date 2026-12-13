@@ -33,11 +33,6 @@
   100% { transform: translate3d(8px, -30px, 0); opacity: 0; }
 }
 
-@keyframes scooterBob {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(0, -3.5px, 0); }
-}
-
 @keyframes scrollCueLine {
   0% { transform: scaleY(0); opacity: 1; }
   60% { transform: scaleY(1); opacity: 1; }
@@ -66,10 +61,6 @@
 
 .anim-steam {
   animation: steamCurl 2.9s ease-out infinite;
-}
-
-.anim-scooter-bob {
-  animation: scooterBob 0.36s ease-in-out infinite alternate;
 }
 
 .anim-cue-line {
@@ -131,26 +122,38 @@ textarea:focus-visible {
   top: 16px;
 }
 
+html[data-motion="off"] {
+  scroll-behavior: auto;
+}
+
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  transition-duration: 0s !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not([data-motion]) {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  html:not([data-motion]) * {
+    animation: none !important;
+    transition-duration: 0s !important;
   }
 }
 
-@keyframes deliveryRideBob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2px); }
+@keyframes menuCardEntry {
+  from { transform: translateY(32px); opacity: 0.55; }
+  to { transform: translateY(0); opacity: 1; }
 }
-.delivery-bike { animation: deliveryRideBob 1.3s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .delivery-bike { animation: none; }
+
+@supports (animation-timeline: view()) {
+  html:is([data-motion="full"], [data-motion="restrained"]) #menu [data-menu-card] {
+    animation: menuCardEntry linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
 }
 
 

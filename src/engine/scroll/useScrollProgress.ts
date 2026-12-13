@@ -3,14 +3,11 @@
 import { useEffect, useState, type RefObject } from 'react';
 import { useExperienceTier } from '../tier/ExperienceTierContext';
 
-/**
- * High-reliability 60-120fps scroll progress hook for pinned sticky cinema tracks.
- * Writes `--p` (0..1) directly onto the container DOM element every frame via rAF
- * AND exposes reactive progress for active beat indicators.
- * Zero async chunk delay, zero ScrollTrigger measurement race conditions,
- * and automatic static fallback when prefers-reduced-motion / 'off' tier is active.
- */
-export function useScrollProgress(trackRef: RefObject<HTMLElement | null>) {
+/** Pinned scenes run while sticky. Passing elements animate from entry to exit via CSS. */
+export function useScrollProgress(
+  trackRef: RefObject<HTMLElement | null>,
+  mode: 'pinned' | 'view' = 'pinned',
+) {
   const { tier } = useExperienceTier();
   const [progress, setProgress] = useState(0);
   const enabled = tier !== 'off';
@@ -20,28 +17,28 @@ export function useScrollProgress(trackRef: RefObject<HTMLElement | null>) {
     if (!el) return;
 
     if (!enabled) {
-      el.style.setProperty('--p', '0');
       setProgress(0);
       return;
     }
 
     let rafId = 0;
     let lastProgress = -1;
+    const panel = mode === 'pinned' ? el.firstElementChild : null;
 
     const measure = () => {
       rafId = 0;
-      const node = trackRef.current;
-      if (!node) return;
-      const rect = node.getBoundingClientRect();
-      const scrollable = Math.max(1, rect.height - window.innerHeight);
-      const raw = -rect.top / scrollable;
-      const clamped = Math.max(0, Math.min(1, raw));
-      node.style.setProperty('--p', clamped.toFixed(4));
-
-      // Only update when progress changes, while preserving frame-by-frame scroll motion.
-      if (clamped !== lastProgress) {
-        lastProgress = clamped;
-        setProgress(clamped);
+      const rect = el.getBoundingClientRect();
+      const viewport = window.innerHeight;
+      // With mobile browser controls hidden, 100svh can be shorter than innerHeight.
+      const distance = panel ? rect.height - panel.getBoundingClientRect().height : rect.height + viewport;
+      const offset = panel ? -rect.top : viewport - rect.top;
+      const next = Math.max(0, Math.min(1, offset / Math.max(1, distance)));
+      if (next === lastProgress) return;
+      lastProgress = next;
+      if (mode === 'view') {
+        el.style.setProperty('--p', next.toFixed(5));
+      } else {
+        setProgress(next);
       }
     };
 
@@ -52,14 +49,21 @@ export function useScrollProgress(trackRef: RefObject<HTMLElement | null>) {
     };
 
     measure();
+    const observer = new ResizeObserver(schedule);
+    observer.observe(el);
+    observer.observe(document.body);
     window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('pageshow', schedule);
     window.addEventListener('resize', schedule, { passive: true });
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+      window.removeEventListener('pageshow', schedule);
+      if (mode === 'view') el.style.removeProperty('--p');
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
-  }, [enabled, trackRef]);
+  }, [enabled, mode, trackRef]);
 
   return { progress, enabled, tier };
 }

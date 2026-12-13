@@ -2,7 +2,7 @@ import type { ExperienceTier, MotionIntensity } from '@contracts';
 
 export interface ExperienceSignals {
   readonly prefersReducedMotion: boolean;
-  readonly userOverride: 'auto' | 'reduced';
+  readonly userOverride: 'auto' | 'reduced' | 'enabled';
   readonly brandDefaultIntensity: MotionIntensity;
   readonly viewportWidth: number;
   readonly coarsePointer: boolean;
@@ -11,19 +11,16 @@ export interface ExperienceSignals {
   readonly hardwareConcurrency?: number;
 }
 
-/**
- * Pure deterministic tier resolver.
- * Accessibility & explicit user reduced-motion choice ALWAYS win over capability signals.
- */
 export function resolveExperienceTier(signals: ExperienceSignals): ExperienceTier {
-  if (signals.prefersReducedMotion || signals.userOverride === 'reduced') return 'off';
-  if (signals.brandDefaultIntensity === 'off') return 'off';
-  if (signals.saveData) return 'off';
+  if (signals.brandDefaultIntensity === 'off' || signals.userOverride === 'reduced') return 'off';
+  if (signals.prefersReducedMotion && signals.userOverride !== 'enabled') return 'off';
+  // Scroll transforms use the assets already on the page, even on a slow connection.
   if (
+    signals.saveData ||
     signals.effectiveConnectionType === 'slow-2g' ||
     signals.effectiveConnectionType === '2g'
   ) {
-    return 'off';
+    return 'restrained';
   }
   if (signals.brandDefaultIntensity === 'restrained') return 'restrained';
   if (signals.viewportWidth < 1024 || signals.coarsePointer) return 'restrained';

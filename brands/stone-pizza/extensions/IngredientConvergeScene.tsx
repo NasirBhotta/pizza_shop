@@ -142,7 +142,7 @@ export function IngredientConvergeScene({
           {/* RISING LUMINOUS FULL MOON WITH ATMOSPHERIC HALO */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-[12%] top-[14vh] z-[1] h-[9.5vmin] w-[9.5vmin] rounded-full will-change-transform"
+            className="pointer-events-none absolute right-[12%] top-[35svh] z-[1] h-[9.5vmin] w-[9.5vmin] rounded-full will-change-transform md:top-[14svh]"
             style={{
               background:
                 'radial-gradient(circle at 38% 36%, #FFFDF7 0%, #EFE2C8 72%, #D5C3A3 100%)',
@@ -154,7 +154,7 @@ export function IngredientConvergeScene({
           />
 
           {/* Illustrated delivery ride */}
-          <DeliveryRide2D animated={enabled} progress={enabled ? p : 0.5} />
+          <DeliveryRide2D progress={enabled ? p : 0.5} />
 
           {/* TOP 5-STAGE LIVE PROGRESS CHIPS */}
           <div
@@ -185,13 +185,13 @@ export function IngredientConvergeScene({
           </div>
 
           {/* MONUMENTAL DYNAMIC RIDE HEADLINE */}
-          <div className="pointer-events-none absolute inset-x-0 top-[16vh] z-[5] px-[4vw] text-center">
+          <div className="pointer-events-none absolute inset-x-0 top-[max(132px,16svh)] z-[5] px-[4vw] text-center">
             <h2
               id={`${config.id}-title`}
               className="m-0 uppercase leading-[0.88] tracking-[0.005em]"
               style={{
                 fontFamily: 'var(--font-display-family)',
-                fontSize: 'clamp(54px, 11vw, 168px)',
+                fontSize: 'clamp(44px, min(12vw, 17svh), 168px)',
                 color: '#F3E8D4',
                 textShadow: '0 10px 42px rgba(0, 0, 0, 0.52)',
               }}

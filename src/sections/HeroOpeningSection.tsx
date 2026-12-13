@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import type { BrandBundle, HeroOpeningSectionConfig } from '@contracts';
 import { resolveAsset, ResponsivePicture } from '@assets';
-import { useScrollProgress } from '@engine';
+import { MotionPreferenceToggle, useScrollProgress } from '@engine';
 
 const EMBERS = [
   { left: '14%', d: '7s', s: '4px', dx: '32px', delay: '-1s' },
@@ -60,8 +60,7 @@ export function HeroOpeningSection({
   const wordLeft = words[0] ?? config.headline;
   const wordRight = words.slice(1).join(' ') || bundle.brand.location.city;
 
-  // Deterministic 60-120fps scroll choreography
-  const splitT = enabled ? easeIn(range(p, 0.03, 0.48)) : 0;
+  const splitT = enabled ? range(p, 0, 0.48) : 0;
   const metaOut = enabled ? 1 - range(p, 0.0, 0.14) : 1;
   const ovenZoom = enabled ? 1 + easeIn(range(p, 0.0, 1.0)) * 7.2 : 1;
 
@@ -407,10 +406,10 @@ export function HeroOpeningSection({
               {config.subtitle}
             </p>
 
-            <div className="flex items-center gap-5">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-5">
               <a
                 href={config.primaryCta.href}
-                className="inline-flex min-h-[48px] items-center justify-center rounded-full px-7 text-base font-bold transition-all duration-150 hover:brightness-110"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full px-5 text-base font-bold transition-all duration-150 hover:brightness-110 sm:px-7"
                 style={{
                   backgroundColor: 'var(--color-brand-primary)',
                   color: 'var(--color-ink-on-primary)',
@@ -419,7 +418,7 @@ export function HeroOpeningSection({
                 {config.primaryCta.label}
               </a>
 
-              {config.showScrollHint ? (
+              {!enabled ? <MotionPreferenceToggle /> : config.showScrollHint ? (
                 <div
                   aria-hidden="true"
                   className="hidden items-center gap-3 text-[12px] uppercase tracking-[0.14em] text-[#BDAE97] sm:flex"

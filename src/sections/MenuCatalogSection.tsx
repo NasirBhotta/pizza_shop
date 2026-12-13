@@ -32,8 +32,8 @@ export function MenuCatalogSection({
   readonly bundle: BrandBundle;
   readonly buildMode: BuildMode;
 }) {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const { progress: p, enabled } = useScrollProgress(sectionRef);
+  const watermarkRef = useRef<HTMLDivElement>(null);
+  useScrollProgress(watermarkRef, 'view');
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [demoModalItem, setDemoModalItem] = useState<string | null>(null);
 
@@ -63,14 +63,13 @@ export function MenuCatalogSection({
       : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
 
   const isDark = config.surface === 'dark';
-  const watermarkShift = enabled ? (p - 0.5) * 26 : 0;
 
   return (
     <Section
       id={config.id}
       surface={config.surface}
       labelledBy={`${config.id}-title`}
-      className="relative overflow-hidden py-24 lg:py-32"
+      className="relative overflow-clip py-24 lg:py-32"
     >
       {/* Subtle Volcanic Radial Hearth Light + Giant Hollow Parallax Watermark Word */}
       {isDark ? (
@@ -84,6 +83,7 @@ export function MenuCatalogSection({
       ) : null}
 
       <div
+        ref={watermarkRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-10 overflow-hidden text-center uppercase leading-none select-none"
         style={{
@@ -93,13 +93,13 @@ export function MenuCatalogSection({
           WebkitTextStroke: isDark
             ? '2px rgba(255, 106, 43, 0.22)'
             : '2px rgba(20, 17, 15, 0.08)',
-          transform: `translate3d(${watermarkShift.toFixed(2)}vw, 0, 0)`,
+          transform: 'translate3d(calc((var(--p, 0.5) - 0.5) * 36vw), 0, 0)',
         }}
       >
         {activeCategoryLabel}
       </div>
 
-      <div ref={sectionRef} className="relative z-10">
+      <div className="relative z-10">
         <Container>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>

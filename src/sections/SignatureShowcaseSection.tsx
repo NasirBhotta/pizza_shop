@@ -4,7 +4,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import type { BrandBundle, BuildMode, SignatureShowcaseSectionConfig } from '@contracts';
 import { formatMoney } from '@content';
 import { resolveAsset, ResponsivePicture } from '@assets';
-import { useSceneLifecycle } from '@engine';
+import { useScrollProgress } from '@engine';
 
 /**
  * Scene 03 — Full-Bleed Edge-to-Edge Signature Showcase (Level B Configurable).
@@ -33,25 +33,7 @@ export function SignatureShowcaseSection({
   const [activeIndex, setActiveIndex] = useState(0);
   const activeItem = featuredItems[activeIndex] ?? featuredItems[0];
 
-  useSceneLifecycle(rootRef, config.motion, ({ gsap, ScrollTrigger }) => {
-    const bg = rootRef.current?.querySelector('[data-sig-stage]');
-    if (!bg) return;
-    gsap.fromTo(
-      bg,
-      { scale: 1.09 },
-      {
-        scale: 1.0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.45,
-        },
-      },
-    );
-    ScrollTrigger.refresh();
-  });
+  useScrollProgress(rootRef, 'view');
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent, idx: number) => {
@@ -84,6 +66,7 @@ export function SignatureShowcaseSection({
           data-sig-stage=""
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
+          style={{ transform: 'scale(calc(1.18 - var(--p, 1) * 0.18))' }}
         >
           <div
             key={activeItem.id}

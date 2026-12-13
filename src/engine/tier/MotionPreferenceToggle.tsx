@@ -3,42 +3,20 @@
 import { useExperienceTier } from './ExperienceTierContext';
 
 export function MotionPreferenceToggle() {
-  const { tier, prefersReducedMotion, userOverride, toggleUserReducedMotion } = useExperienceTier();
+  const { tier, canToggle, toggleUserReducedMotion } = useExperienceTier();
+  if (!canToggle) return null;
   const isReduced = tier === 'off';
 
   return (
     <button
       type="button"
-      aria-pressed={isReduced}
-      disabled={prefersReducedMotion}
       onClick={toggleUserReducedMotion}
-      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 text-xs font-bold uppercase tracking-[0.1em] transition-colors disabled:opacity-65"
-      style={{
-        fontFamily: 'var(--font-mono-family)',
-        borderColor: 'var(--color-border-stage)',
-        color: 'var(--color-ink-on-stage)',
-        backgroundColor: 'rgba(255, 255, 255, 0.05)',
-      }}
-      title={
-        prefersReducedMotion
-          ? 'Reduced motion is active from your operating system preference'
-          : 'Toggle cinematic motion'
-      }
+      className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full border border-current/30 bg-black/30 px-4 text-sm font-bold text-[#F3E8D4] transition-colors hover:bg-white/10"
     >
-      <span
-        aria-hidden="true"
-        className="inline-block h-2 w-2 rounded-full"
-        style={{
-          backgroundColor: isReduced ? 'var(--color-ink-muted-stage)' : 'var(--color-brand-secondary)',
-        }}
-      />
-      <span>
-        {prefersReducedMotion
-          ? 'Motion: OS Reduced'
-          : userOverride === 'reduced'
-            ? 'Motion: Reduced'
-            : `Motion: ${tier === 'full' ? 'Full' : 'Optimized'}`}
-      </span>
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+        <path d={isReduced ? 'M3 1l10 6-10 6Z' : 'M2 2h3v10H2zM9 2h3v10H9z'} />
+      </svg>
+      {isReduced ? 'Play animations' : 'Reduce motion'}
     </button>
   );
 }
