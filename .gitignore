@@ -1,36 +1,27 @@
-﻿# Dependencies & Next.js build
+﻿# Dependencies and generated build output
 /node_modules
 /.next
 /.next-dev
 /out
 /.vercel
 
-# Env & local logs
+# Local environment and logs
 .env
 .env.local
 .env.*.local
 *.log
 npm-debug.log*
 
-# Test artifacts (curated captures live in research/phase-04/evidence/)
+# Generated test and local tool output
 /test-results
 /playwright-report
 /coverage
-
-# Existing workspace scratch / local helper bundles
+/.playwright-mcp
 /.brud
 /tools
+/research
 
 # OS artifacts
 .DS_Store
 Thumbs.db
 
-/.next
-/.next-dev
-/.playwright-mcp
-/brands
-/public
-/research
-/scripts
-/tests
-/
