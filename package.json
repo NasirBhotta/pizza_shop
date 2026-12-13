@@ -1,0 +1,43 @@
+{
+  "name": "cinematic-restaurant-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable white-label cinematic restaurant website production engine (Brand #01: Stone Pizza — Phalia, Pakistan)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "npm run brand:validate && next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "brand:validate": "tsx scripts/validate-brand.ts",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "test": "npm run typecheck && npm run lint && npm run test:unit"
+  },
+  "dependencies": {
+    "@types/three": "^0.187.0",
+    "gsap": "^3.12.7",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.187.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "^1.51.1",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.22.0",
+    "eslint-config-next": "^15.3.0",
+    "eslint-plugin-boundaries": "^5.0.1",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}
